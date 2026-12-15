@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ebook666 | อ่าน E-book นิยาย และมังงะฟรี โดยเพจ 666book</title>
+    
+    <!-- Google Fonts: Prompt & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        reader: ['Sarabun', 'Prompt', 'sans-serif'],
+                        display: ['Cinzel', 'Prompt', 'serif'],
+                    },
+                    colors: {
+                        portal: {
+                            darkbg: '#121318',
+                            darkcard: '#1c1e26',
+                            darkhover: '#252834',
+                            darkborder: '#2d313f',
+                            accent: '#8b5cf6',
+                            crimson: '#ef4444',
+                            gold: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #121318; }
+        ::-webkit-scrollbar-thumb { background: #323646; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .cover-zoom-wrap { overflow: hidden; }
+        .cover-zoom-wrap .cover-art {
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .cover-zoom-wrap .cover-art {
+            transform: scale(1.06);
+        }
+
+        .reader-theme-dark { background-color: #111216; color: #e2e8f0; }
+        .reader-theme-sepia { background-color: #f4ecd8; color: #3b2f23; }
+        .reader-theme-light { background-color: #ffffff; color: #1e293b; }
+
+        @keyframes slideUp {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-portal-darkbg dark:text-gray-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== TOP ANNOUNCEMENT STRIP ==================== -->
+    <div class="bg-gradient-to-r from-purple-900 via-portal-crimson to-purple-900 text-white text-xs py-1.5 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-black/30 text-[10px] font-bold uppercase tracking-wider">FREE 100%</span>
+            <span id="top-announcement-text">อ่าน E-book นิยาย และมังงะแปลไทยฟรีทุกเรื่อง อัปเดตตอนใหม่ทุกวัน!</span>
+            <a id="top-fb-badge" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline font-semibold hover:text-amber-300 transition">
+                <i class="fa-brands fa-facebook"></i> เพจ <span class="site-page-name">666book</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN HEADER & NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-portal-darkcard/95 backdrop-blur-md border-b border-gray-200 dark:border-portal-darkborder shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 gap-3">
+                
+                <!-- Brand Logo + Page Pill -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-portal-crimson via-purple-600 to-amber-500 p-[2px] shadow-md group-hover:scale-105 transition">
+                            <div class="w-full h-full bg-portal-darkbg rounded-[10px] flex items-center justify-center">
+                                <span class="font-display font-black text-base text-amber-400 tracking-tighter">666</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="site-brand-name font-display font-black text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-purple-500 via-portal-crimson to-amber-500 bg-clip-text text-transparent block leading-none">ebook666</span>
+                            <span class="text-[10px] text-gray-500 dark:text-gray-400 font-medium tracking-wider uppercase">FREE READER PORTAL</span>
+                        </div>
+                    </button>
+
+                    <a id="nav-fb-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" 
+                       class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600/10 dark:bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">
+                        <i class="fa-brands fa-facebook text-sm"></i>
+                        <span>เพจ <span class="site-page-name">666book</span></span>
+                    </a>
+                </div>
+
+                <!-- Search Bar (Desktop & Tablet) -->
+                <div class="hidden md:flex flex-grow max-w-md relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="global-search-input" oninput="handleSearch(this.value)" placeholder="ค้นหาชื่อเรื่อง, ผู้แต่ง, แนวเรื่อง..." 
+                        class="w-full pl-10 pr-8 py-2 rounded-full bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder text-sm focus:outline-none focus:border-portal-accent transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-portal-crimson">
+                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Right Action Controls -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder text-gray-700 dark:text-amber-400 hover:border-portal-accent flex items-center justify-center transition" title="สลับโหมดมืด / สว่าง">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <button onclick="openBookmarksModal()" class="relative px-3 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder hover:border-portal-accent text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="บุ๊กมาร์ก & ประวัติการอ่าน">
+                        <i class="fa-solid fa-bookmark text-portal-accent"></i>
+                        <span class="hidden sm:inline">บุ๊กมาร์ก</span>
+                        <span id="bookmark-count-badge" class="px-1.5 py-0.2 rounded-full bg-portal-accent text-white text-[10px] font-bold">0</span>
+                    </button>
+
+                    <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-portal-crimson text-white text-xs sm:text-sm font-semibold shadow hover:brightness-110 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span id="admin-nav-label">ระบบแอดมิน</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-2.5">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" id="mobile-search-input" oninput="handleSearch(this.value)" placeholder="ค้นหาชื่อเรื่อง, ผู้แต่ง, แนวเรื่อง..." 
+                        class="w-full pl-9 pr-4 py-1.5 rounded-full bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder text-xs focus:outline-none focus:border-portal-accent">
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Genre / Category Strip -->
+        <div id="genre-strip-bar" class="bg-gray-50 dark:bg-[#171920] border-t border-gray-200 dark:border-portal-darkborder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div id="genre-pills-container" class="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== VIEW 1: PORTAL LANDING PAGE ==================== -->
+    <!-- ===================================================================== -->
+    <main id="portal-view" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- FEATURED SPOTLIGHT SLIDER -->
+        <section id="featured-slider-section" class="mb-8">
+            <div class="relative rounded-2xl overflow-hidden bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder shadow-lg">
+                <div id="featured-slide-container" class="relative min-h-[270px] sm:min-h-[310px] flex items-center">
+                    <!-- Populated by JS -->
+                </div>
+
+                <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-portal-accent text-white flex items-center justify-center backdrop-blur-sm transition z-20" title="ก่อนหน้า">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-portal-accent text-white flex items-center justify-center backdrop-blur-sm transition z-20" title="ถัดไป">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+
+                <div id="slider-dots" class="absolute bottom-3 right-5 flex items-center gap-1.5 z-20">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTERED SEARCH RESULTS BANNER -->
+        <section id="active-filter-section" class="hidden mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-200 dark:border-portal-darkborder">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 rounded-full bg-portal-accent"></span>
+                    <h2 id="active-filter-title" class="text-lg sm:text-xl font-bold">ผลการค้นหา</h2>
+                    <span id="active-filter-count" class="px-2.5 py-0.5 rounded-full bg-portal-accent/15 text-portal-accent text-xs font-bold">0 เรื่อง</span>
+                </div>
+                <button onclick="resetAllFilters()" class="px-3.5 py-1.5 rounded-lg bg-gray-200 dark:bg-portal-darkcard hover:bg-portal-crimson hover:text-white text-xs font-medium transition">
+                    <i class="fa-solid fa-xmark mr-1"></i> แสดงหน้าหลักทั้งหมด
+                </button>
+            </div>
+            <div id="filtered-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- MAIN PORTAL 2-COLUMN LAYOUT -->
+        <div id="main-portal-columns" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT / MAIN CONTENT -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- SECTION 1: เรื่องใหม่ยอดฮิต -->
+                <section class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-gray-200 dark:border-portal-darkborder">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-portal-crimson to-amber-500"></span>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight">เรื่องใหม่ยอดฮิต 🔥</h2>
+                        </div>
+                        <button onclick="selectGenre('ทั้งหมด')" class="text-xs text-portal-accent hover:underline font-medium">
+                            ดูทั้งหมด <i class="fa-solid fa-angle-right ml-0.5"></i>
+                        </button>
+                    </div>
+
+                    <div id="popular-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION 2: อัปเดตใหม่ล่าสุด -->
+                <section class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-gray-200 dark:border-portal-darkborder">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-portal-accent"></span>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight">อัปเดตตอนใหม่ล่าสุด ⚡</h2>
+                        </div>
+                        <span class="text-[11px] text-gray-500 dark:text-gray-400">คลิกที่ชื่อตอนเพื่ออ่านฟรีทันที</span>
+                    </div>
+
+                    <div id="latest-updates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div id="load-more-container" class="mt-5 text-center">
+                        <button onclick="loadMoreLatest()" class="px-6 py-2.5 rounded-xl bg-gray-100 dark:bg-portal-darkbg hover:bg-portal-accent hover:text-white border border-gray-200 dark:border-portal-darkborder text-xs sm:text-sm font-semibold transition">
+                            <i class="fa-solid fa-angles-down mr-1.5"></i> โหลดรายการอัปเดตเพิ่มเติม
+                        </button>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: โซน E-Book & นิยายน่าอ่าน -->
+                <section class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-gray-200 dark:border-portal-darkborder">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-amber-500"></span>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight">คลัง E-Book & นิยายอ่านฟรี 📚</h2>
+                        </div>
+                        <button onclick="selectGenre('นิยาย/E-book')" class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white text-xs font-semibold transition">
+                            ดูทั้งหมด
+                        </button>
+                    </div>
+
+                    <div id="ebook-category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION 4: โซนมังงะ / มังฮวา / มังฮัวสี -->
+                <section class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-gray-200 dark:border-portal-darkborder">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-portal-crimson"></span>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight">มังงะเกาหลี / จีน / ญี่ปุ่น 🎨</h2>
+                        </div>
+                        <button onclick="selectGenre('มังงะเกาหลี (Manhwa)')" class="px-2.5 py-1 rounded-lg bg-portal-crimson/10 text-portal-crimson hover:bg-portal-crimson hover:text-white text-xs font-semibold transition">
+                            ดูทั้งหมด
+                        </button>
+                    </div>
+
+                    <div id="manga-category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="lg:col-span-4 space-y-6 sticky top-28">
+                
+                <!-- 666BOOK FACEBOOK PAGE PROMO CARD -->
+                <div class="rounded-2xl bg-gradient-to-br from-[#1b2238] via-portal-darkcard to-[#2a1625] border border-purple-500/30 p-5 text-white shadow-md relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 text-7xl text-white/5 pointer-events-none">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block">OFFICIAL FANPAGE</span>
+                            <h3 class="font-bold text-base leading-tight">เพจ <span class="site-page-name text-amber-300">666book</span></h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                        ติดตามแจ้งเตือนตอนใหม่ E-book ออกใหม่ และขอเรื่องที่อยากอ่านได้ที่เพจหลักของเราอัปเดตทุกวัน!
+                    </p>
+                    <a id="sidebar-fb-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer" 
+                       class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition">
+                        <i class="fa-solid fa-thumbs-up"></i> กดติดตามเพจ <span class="site-page-name">666book</span>
+                    </a>
+                </div>
+
+                <!-- TOP 10 RANKING WIDGET -->
+                <div class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-500"></i>
+                            <h3 class="font-bold text-base">อันดับติดชาร์ต TOP 10</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-gray-100 dark:bg-portal-darkbg mb-4 text-xs font-semibold">
+                        <button onclick="switchRankTab('weekly')" id="rank-tab-weekly" class="rank-tab-btn py-1.5 rounded-lg bg-portal-accent text-white shadow transition">
+                            สัปดาห์
+                        </button>
+                        <button onclick="switchRankTab('monthly')" id="rank-tab-monthly" class="rank-tab-btn py-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+                            เดือน
+                        </button>
+                        <button onclick="switchRankTab('alltime')" id="rank-tab-alltime" class="rank-tab-btn py-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+                            ตลอดกาล
+                        </button>
+                    </div>
+
+                    <div id="top10-list-container" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== VIEW 2: SERIES / BOOK DETAIL =================== -->
+    <!-- ===================================================================== -->
+    <section id="detail-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 animate-slide-up">
+        <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-5">
+            <button onclick="goHome()" class="hover:text-portal-accent transition"><i class="fa-solid fa-house mr-1"></i>หน้าแรก</button>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <span id="detail-breadcrumb-title" class="text-gray-800 dark:text-gray-200 font-medium truncate">รายละเอียดเรื่อง</span>
+        </div>
+
+        <div id="detail-content-wrapper">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== VIEW 3: BUILT-IN FREE READER =================== -->
+    <!-- ===================================================================== -->
+    <section id="reader-view" class="hidden fixed inset-0 z-50 flex flex-col reader-theme-dark overflow-hidden">
+        <!-- Reader Top Bar -->
+        <div class="bg-[#181a22] text-white border-b border-white/10 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="closeReader()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-portal-crimson text-xs font-semibold transition shrink-0">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> หน้ารายละเอียด
+                </button>
+                <div class="min-w-0">
+                    <h2 id="reader-series-title" class="text-xs sm:text-sm font-bold truncate text-amber-400">ชื่อเรื่อง</h2>
+                    <p id="reader-chapter-title" class="text-[11px] text-gray-300 truncate">ตอนที่ 1</p>
+                </div>
+            </div>
+
+            <!-- Reader Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="hidden sm:flex items-center bg-black/40 rounded-lg border border-white/10 p-0.5">
+                    <button onclick="changeReaderFontSize(-2)" class="px-2 py-1 text-xs hover:text-amber-400" title="ลดขนาดตัวอักษร">A-</button>
+                    <span id="reader-font-label" class="px-1.5 text-[11px] text-gray-400">18px</span>
+                    <button onclick="changeReaderFontSize(2)" class="px-2 py-1 text-xs hover:text-amber-400" title="เพิ่มขนาดตัวอักษร">A+</button>
+                </div>
+
+                <div class="flex items-center bg-black/40 rounded-lg border border-white/10 p-0.5 gap-1">
+                    <button onclick="setReaderTheme('dark')" class="w-6 h-6 rounded bg-[#111216] border border-white/30" title="โหมดมืด"></button>
+                    <button onclick="setReaderTheme('sepia')" class="w-6 h-6 rounded bg-[#f4ecd8] border border-amber-700/40" title="โหมดถนอมสายตา"></button>
+                    <button onclick="setReaderTheme('light')" class="w-6 h-6 rounded bg-white border border-gray-400" title="โหมดสว่าง"></button>
+                </div>
+
+                <select id="reader-chapter-select" onchange="jumpToChapter(this.value)" class="max-w-[130px] sm:max-w-[190px] px-2.5 py-1.5 rounded-lg bg-[#252834] border border-white/15 text-xs text-white focus:outline-none">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Reader Scrollable Body -->
+        <div id="reader-scroll-area" class="flex-grow overflow-y-auto px-4 py-8">
+            <div id="reader-canvas" class="max-w-4xl mx-auto">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Bottom Chapter Navigation -->
+            <div class="max-w-4xl mx-auto mt-10 pt-6 border-t border-current/15 flex items-center justify-between gap-3">
+                <button id="reader-prev-btn" onclick="navigateChapter(-1)" class="px-5 py-2.5 rounded-xl bg-portal-accent text-white font-semibold text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none hover:brightness-110 transition">
+                    <i class="fa-solid fa-chevron-left mr-1.5"></i> ตอนก่อนหน้า
+                </button>
+                <button onclick="closeReader()" class="px-4 py-2.5 rounded-xl bg-gray-500/20 hover:bg-gray-500/30 text-xs sm:text-sm font-medium transition">
+                    สารบัญตอน
+                </button>
+                <button id="reader-next-btn" onclick="navigateChapter(1)" class="px-5 py-2.5 rounded-xl bg-portal-accent text-white font-semibold text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none hover:brightness-110 transition">
+                    ตอนถัดไป <i class="fa-solid fa-chevron-right ml-1.5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== VIEW 4: ADMIN DASHBOARD ======================== -->
+    <!-- ===================================================================== -->
+    <section id="admin-view" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-200 dark:border-portal-darkborder">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-portal-crimson block mb-1">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> ADMIN CONTENT MANAGEMENT
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold">ระบบจัดการหลังบ้าน <span class="site-brand-name text-portal-accent">ebook666</span></h1>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button onclick="confirmResetDemoData()" class="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white text-xs sm:text-sm font-semibold transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> รีเซ็ตข้อมูลตัวอย่าง
+                </button>
+                <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-portal-darkcard hover:bg-gray-300 dark:hover:bg-portal-darkhover text-xs sm:text-sm font-semibold transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i> ออกจากระบบแอดมิน
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin KPI Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-gray-500 dark:text-gray-400">จำนวนเรื่องทั้งหมด</span>
+                <div id="admin-stat-series" class="text-2xl sm:text-3xl font-bold text-portal-accent mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-gray-500 dark:text-gray-400">จำนวนตอน/เล่มทั้งหมด</span>
+                <div id="admin-stat-chapters" class="text-2xl sm:text-3xl font-bold text-amber-500 mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-gray-500 dark:text-gray-400">ยอดเข้าอ่านรวม (Views)</span>
+                <div id="admin-stat-views" class="text-2xl sm:text-3xl font-bold text-emerald-500 mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-gray-500 dark:text-gray-400">เรื่องแนะนำ (Featured)</span>
+                <div id="admin-stat-featured" class="text-2xl sm:text-3xl font-bold text-portal-crimson mt-1">0</div>
+            </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="switchAdminTab('series')" id="admtab-series" class="adm-tab-btn px-4 py-2.5 rounded-xl bg-portal-accent text-white text-xs sm:text-sm font-semibold shadow transition">
+                <i class="fa-solid fa-book mr-1.5"></i> จัดการเรื่อง (E-book / มังงะ)
+            </button>
+            <button onclick="switchAdminTab('chapters')" id="admtab-chapters" class="adm-tab-btn px-4 py-2.5 rounded-xl bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder text-xs sm:text-sm font-semibold transition">
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> เพิ่ม / อัปโหลดไฟล์ตอนอ่านฟรี
+            </button>
+            <button onclick="switchAdminTab('settings')" id="admtab-settings" class="adm-tab-btn px-4 py-2.5 rounded-xl bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder text-xs sm:text-sm font-semibold transition">
+                <i class="fa-solid fa-sliders mr-1.5"></i> ตั้งค่าเว็บ & เพจ 666book
+            </button>
+        </div>
+
+        <!-- TAB 1: SERIES CRUD -->
+        <div id="admin-panel-series" class="adm-panel">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-bold">รายการเรื่องทั้งหมดในเว็บ</h2>
+                <button onclick="openSeriesModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-portal-crimson text-white text-xs sm:text-sm font-bold shadow hover:brightness-110 transition">
+                    <i class="fa-solid fa-plus mr-1"></i> เพิ่มเรื่องใหม่
+                </button>
+            </div>
+
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 dark:bg-portal-darkbg border-b border-gray-200 dark:border-portal-darkborder text-gray-500 uppercase text-[11px]">
+                                <th class="py-3.5 px-4">ชื่อเรื่อง / ผู้แต่ง</th>
+                                <th class="py-3.5 px-4">ประเภท</th>
+                                <th class="py-3.5 px-4">จำนวนตอน</th>
+                                <th class="py-3.5 px-4">คะแนน / วิว</th>
+                                <th class="py-3.5 px-4 text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-series-tbody" class="divide-y divide-gray-200 dark:divide-portal-darkborder">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CHAPTER MANAGER -->
+        <div id="admin-panel-chapters" class="adm-panel hidden">
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-5 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="flex-grow max-w-md">
+                        <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">เลือกเรื่องที่ต้องการจัดการตอน / อัปโหลดไฟล์</label>
+                        <select id="admin-chapter-series-select" onchange="renderAdminChaptersList()" class="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder text-sm font-medium focus:outline-none focus:border-portal-accent">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <button onclick="openChapterModal()" class="px-5 py-2.5 rounded-xl bg-portal-accent hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow transition">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> เพิ่ม / อัปโหลดไฟล์ตอนใหม่
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl overflow-hidden">
+                <div id="admin-chapters-list" class="divide-y divide-gray-200 dark:divide-portal-darkborder">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SITE SETTINGS -->
+        <div id="admin-panel-settings" class="adm-panel hidden">
+            <div class="max-w-2xl bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-4">ตั้งค่าข้อมูลเว็บไซต์และแฟนเพจ</h2>
+                <form onsubmit="saveSiteSettings(event)" class="space-y-4 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">ชื่อเว็บไซต์</label>
+                            <input type="text" id="cfg-site-name" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:border-portal-accent focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">ชื่อเพจ Facebook</label>
+                            <input type="text" id="cfg-page-name" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:border-portal-accent focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">ลิงก์เพจ Facebook (URL)</label>
+                        <input type="url" id="cfg-fb-url" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:border-portal-accent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">ข้อความแถบประกาศด้านบนสุด</label>
+                        <input type="text" id="cfg-announcement" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:border-portal-accent focus:outline-none">
+                    </div>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-portal-accent text-white font-bold text-xs sm:text-sm hover:brightness-110 transition">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> บันทึกการตั้งค่า
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white dark:bg-portal-darkcard border-t border-gray-200 dark:border-portal-darkborder mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-black text-lg text-portal-accent site-brand-name">ebook666</span>
+                <span>• คลังอ่าน E-book นิยาย และมังงะฟรี 100% โดยเพจ <strong class="text-gray-800 dark:text-gray-200 site-page-name">666book</strong></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a id="footer-fb-anchor" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500 transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-brands fa-facebook text-base text-blue-500"></i> เพจ <span class="site-page-name">666book</span>
+                </a>
+                <button onclick="handleAdminNavClick()" class="hover:text-portal-accent transition">ระบบแอดมิน</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ============================= MODALS ================================ -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. BOOKMARKS & READING HISTORY MODAL -->
+    <div id="bookmarks-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-portal-darkborder flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-portal-accent"></i> บุ๊กมาร์ก & ประวัติอ่านค้างไว้
+                </h3>
+                <button onclick="closeModal('bookmarks-modal')" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-portal-darkbg flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="bookmarks-modal-body" class="p-5 overflow-y-auto space-y-3">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+            <button onclick="closeModal('admin-login-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 dark:bg-portal-darkbg flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-portal-accent/15 text-portal-accent flex items-center justify-center text-xl mx-auto mb-2">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-lg font-bold">เข้าสู่ระบบแอดมิน</h3>
+                <p class="text-xs text-gray-500">สำหรับผู้ดูแลเว็บ <span class="site-brand-name">ebook666</span></p>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="login-user" value="admin" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">รหัสผ่าน (Password)</label>
+                    <input type="password" id="login-pass" value="1234" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-portal-accent text-white font-bold text-sm hover:brightness-110 transition">
+                    เข้าสู่ระบบ
+                </button>
+                <button type="button" onclick="instantAdminLogin()" class="w-full py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg text-xs font-medium hover:text-portal-accent transition">
+                    เข้าใช้งานทันที (Demo 1-Click)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. ADD / EDIT SERIES MODAL (WITH COVER FILE UPLOAD) -->
+    <div id="series-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <button onclick="closeModal('series-form-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 dark:bg-portal-darkbg flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="series-modal-title" class="text-lg font-bold mb-4">เพิ่มเรื่องใหม่</h3>
+
+            <form onsubmit="saveSeriesForm(event)" class="space-y-3.5 text-sm">
+                <input type="hidden" id="edit-series-id">
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">ชื่อเรื่อง (E-book / นิยาย / มังงะ) *</label>
+                    <input type="text" id="edit-series-title" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">ผู้แต่ง / ผู้แปล *</label>
+                        <input type="text" id="edit-series-author" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">ประเภทหลัก *</label>
+                        <select id="edit-series-type" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                            <option value="E-Book">E-Book</option>
+                            <option value="นิยาย">นิยาย</option>
+                            <option value="Manhwa">Manhwa (เกาหลี)</option>
+                            <option value="Manhua">Manhua (จีน)</option>
+                            <option value="Manga">Manga (ญี่ปุ่น)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">สถานะ</label>
+                        <select id="edit-series-status" class="w-full px-3 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none">
+                            <option value="ยังไม่จบ">ยังไม่จบ</option>
+                            <option value="จบแล้ว">จบแล้ว</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">คะแนน (เต็ม 10)</label>
+                        <input type="number" step="0.1" min="1" max="10" id="edit-series-rating" value="9.2" required class="w-full px-3 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">ยอดวิวเริ่มต้น</label>
+                        <input type="number" min="0" id="edit-series-views" value="1500" required class="w-full px-3 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-5 py-1">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium">
+                        <input type="checkbox" id="edit-series-color" class="rounded text-portal-accent focus:ring-0">
+                        <span>ติดป้ายภาพสี (Color)</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium">
+                        <input type="checkbox" id="edit-series-featured" class="rounded text-portal-accent focus:ring-0">
+                        <span>แสดงในแบนเนอร์เด่น (Featured)</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">หมวดหมู่ / แท็ก (คั่นด้วยเครื่องหมายจุลภาค , )</label>
+                    <input type="text" id="edit-series-genres" placeholder="เช่น แฟนตาซี, พระเอกเทพ, จิตวิทยา" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                </div>
+
+                <!-- COVER IMAGE UPLOAD OR URL -->
+                <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-portal-darkbg border border-dashed border-gray-300 dark:border-portal-darkborder space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold text-portal-accent flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> รูปปกเรื่อง (อัปโหลดไฟล์จากเครื่อง หรือใส่ URL)
+                        </label>
+                        <button type="button" id="clear-cover-btn" onclick="clearUploadedCover()" class="hidden text-[11px] text-red-500 hover:underline">
+                            ลบรูปปก
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div id="cover-preview-box" class="w-14 h-20 rounded-lg bg-gray-200 dark:bg-portal-darkcard border border-gray-300 dark:border-portal-darkborder flex items-center justify-center overflow-hidden shrink-0 text-gray-400 text-xs">
+                            <i class="fa-regular fa-image text-lg"></i>
+                        </div>
+                        <div class="flex-grow space-y-2">
+                            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-portal-accent/15 text-portal-accent hover:bg-portal-accent hover:text-white text-xs font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>เลือกไฟล์รูปปก (.jpg, .png, .webp)</span>
+                                <input type="file" id="edit-series-cover-file" accept="image/*" onchange="handleCoverFileUpload(event)" class="hidden">
+                            </label>
+                            <input type="text" id="edit-series-cover" oninput="updateCoverPreview(this.value)" placeholder="หรือวางลิงก์รูปภาพ https://... (เว้นว่างได้)" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-portal-darkcard border border-gray-300 dark:border-portal-darkborder text-xs focus:outline-none focus:border-portal-accent">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">เรื่องย่อ *</label>
+                    <textarea id="edit-series-synopsis" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('series-form-modal')" class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-portal-darkbg text-xs font-semibold">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-portal-accent text-white font-bold text-xs sm:text-sm hover:brightness-110 transition">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. ADD / EDIT CHAPTER MODAL (WITH FILE UPLOADS: TXT, IMAGES, PDF) -->
+    <div id="chapter-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl relative">
+            <button onclick="closeModal('chapter-form-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 dark:bg-portal-darkbg flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="chapter-modal-title" class="text-lg font-bold mb-4">เพิ่มตอนใหม่ให้อ่านฟรี</h3>
+
+            <form onsubmit="saveChapterForm(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="edit-chapter-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1">เลขตอน / เล่มที่ *</label>
+                        <input type="text" id="edit-chapter-num" placeholder="เช่น ตอนที่ 15" required class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs text-gray-500 mb-1">ชื่อตอน (ถ้ามี)</label>
+                        <input type="text" id="edit-chapter-name" placeholder="เช่น จุดเริ่มต้นของพลังมืด" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                    </div>
+                </div>
+
+                <!-- QUICK FILE UPLOAD ZONE -->
+                <div class="p-4 rounded-xl bg-purple-500/5 border border-dashed border-portal-accent/50 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-portal-accent flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดไฟล์เนื้อหาด่วน (ไม่บังคับ)
+                        </span>
+                        <span class="text-[11px] text-gray-500">รองรับ .txt, รูปภาพหลายหน้า, .pdf</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white dark:bg-portal-darkcard border border-gray-300 dark:border-portal-darkborder hover:border-portal-accent text-xs font-semibold cursor-pointer transition">
+                            <i class="fa-solid fa-file-lines text-emerald-500"></i>
+                            <span>อัปโหลดไฟล์นิยาย (.txt)</span>
+                            <input type="file" id="upload-txt-file" accept=".txt" onchange="handleChapterTxtUpload(event)" class="hidden">
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white dark:bg-portal-darkcard border border-gray-300 dark:border-portal-darkborder hover:border-portal-accent text-xs font-semibold cursor-pointer transition">
+                            <i class="fa-solid fa-images text-amber-500"></i>
+                            <span>อัปโหลดรูปมังงะ (หลายรูป)</span>
+                            <input type="file" id="upload-manga-files" accept="image/*" multiple onchange="handleChapterImagesUpload(event)" class="hidden">
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white dark:bg-portal-darkcard border border-gray-300 dark:border-portal-darkborder hover:border-portal-accent text-xs font-semibold cursor-pointer transition">
+                            <i class="fa-solid fa-file-pdf text-red-500"></i>
+                            <span>อัปโหลดไฟล์ PDF</span>
+                            <input type="file" id="upload-pdf-file" accept="application/pdf" onchange="handleChapterPdfUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div id="chapter-upload-status" class="text-[11px] text-gray-500 hidden"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">รูปแบบเนื้อหา *</label>
+                    <select id="edit-chapter-format" onchange="toggleChapterFormatUI()" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent">
+                        <option value="text">ข้อความนิยาย / E-book (Text)</option>
+                        <option value="images">รูปภาพมังงะ / การ์ตูน (Images)</option>
+                        <option value="pdf">ไฟล์เอกสาร PDF</option>
+                    </select>
+                </div>
+
+                <div id="chapter-input-text-wrap">
+                    <label class="block text-xs text-gray-500 mb-1">เนื้อหาตอน (พิมพ์หรือวางข้อความ)</label>
+                    <textarea id="edit-chapter-content" rows="7" placeholder="วางเนื้อหานิยายหรือ E-book ที่นี่..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent font-reader"></textarea>
+                </div>
+
+                <div id="chapter-input-images-wrap" class="hidden">
+                    <label class="block text-xs text-gray-500 mb-1">ลิงก์รูปภาพ (บรรทัดละ 1 รูป หรืออัปโหลดจากปุ่มด้านบน)</label>
+                    <textarea id="edit-chapter-images" rows="5" placeholder="https://example.com/page1.jpg&#10;https://example.com/page2.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent text-xs"></textarea>
+                </div>
+
+                <div id="chapter-input-pdf-wrap" class="hidden">
+                    <label class="block text-xs text-gray-500 mb-1">ลิงก์ไฟล์ PDF หรือไฟล์ที่อัปโหลด</label>
+                    <input type="text" id="edit-chapter-pdf" placeholder="วางลิงก์ https://...pdf หรืออัปโหลดจากปุ่มด้านบน" class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-portal-darkbg border border-gray-300 dark:border-portal-darkborder focus:outline-none focus:border-portal-accent text-xs">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('chapter-form-modal')" class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-portal-darkbg text-xs font-semibold">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-portal-accent text-white font-bold text-xs sm:text-sm hover:brightness-110 transition">บันทึกตอน</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== FIREBASE & APP SCRIPT ========================== -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import {
+            getFirestore, collection, doc, getDocs, getDoc,
+            setDoc, deleteDoc, writeBatch
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        // =====================================================================
+        // [จุดวางรหัส FIREBASE] นำค่า firebaseConfig จาก Firebase Console มาวางแทนตรงนี้
+        // =====================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgv_W9ZLoB74zc0ROhrH8yE36vM48zJzw",
+            authDomain: "bookbok.firebaseapp.com",
+            projectId: "bookbok",
+            storageBucket: "bookbok.firebasestorage.app",
+            messagingSenderId: "583254999463",
+            appId: "1:583254999463:web:48a47d769d79462a527682",
+            measurementId: "G-0GRT6Y7S7D"
+        };
+        // =====================================================================
+
+        const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+        let db = null;
+
+        if (isFirebaseConfigured) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                console.log("Firebase connected:", firebaseConfig.projectId);
+            } catch (err) {
+                console.error("Firebase init failed:", err);
+            }
+        }
+
+        // ==================== LOCAL STORAGE KEYS ====================
+        const LS_KEYS = {
+            SERIES: 'ebook666_series_v1',
+            SETTINGS: 'ebook666_settings_v1',
+            BOOKMARKS: 'ebook666_bookmarks_v1',
+            HISTORY: 'ebook666_history_v1',
+            THEME: 'ebook666_theme_v1',
+            READER_THEME: 'ebook666_reader_theme_v1',
+            READER_FONT: 'ebook666_reader_font_v1',
+            ADMIN_LOGGED_IN: 'ebook666_admin_v1'
+        };
+
+        // ==================== DEFAULT DEMO DATA ====================
+        const DEFAULT_SETTINGS = {
+            siteName: 'ebook666',
+            pageName: '666book',
+            fbUrl: 'https://facebook.com',
+            announcement: 'อ่าน E-book นิยาย และมังงะแปลไทยฟรีทุกเรื่อง อัปเดตตอนใหม่ทุกวัน!'
+        };
+
+        function makeSvgCover(title, bg1, bg2, badge) {
+            const safe = (title || 'E-Book').slice(0, 18).replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+                <rect width="400" height="560" fill="url(#g)"/>
+                <circle cx="330" cy="90" r="95" fill="rgba(255,255,255,0.08)"/>
+                <circle cx="70" cy="480" r="120" fill="rgba(0,0,0,0.2)"/>
+                <rect x="28" y="28" width="110" height="32" rx="8" fill="rgba(0,0,0,0.45)"/>
+                <text x="83" y="49" fill="#fbbf24" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">${badge}</text>
+                <text x="200" y="275" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">${safe}</text>
+                <text x="200" y="515" fill="rgba(255,255,255,0.65)" font-family="sans-serif" font-size="14" text-anchor="middle">ebook666 • 666book</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_SERIES = [
+            {
+                id: 's1',
+                title: 'จักรพรรดิเงาคืนบัลลังก์',
+                author: '666book Studio',
+                type: 'Manhwa',
+                status: 'ยังไม่จบ',
+                rating: 9.7,
+                views: 158400,
+                isColor: true,
+                isFeatured: true,
+                genres: ['แอ็กชัน', 'แฟนตาซี', 'พระเอกเทพ'],
+                cover: makeSvgCover('จักรพรรดิเงา', '#311042', '#7f1d1d', 'MANHWA'),
+                synopsis: 'หลังจากถูกหักหลังในดันเจี้ยนระดับ S เขาได้ย้อนเวลากลับมาเมื่อ 10 ปีก่อนพร้อมระบบบัญชาการกองทัพเงา เพื่อทวงคืนทุกสิ่งที่เคยสูญเสียไป',
+                updatedAt: Date.now() - 1000 * 60 * 15,
+                chapters: [
+                    { id: 's1_c1', num: 'ตอนที่ 1', name: 'การตื่นขึ้นในความมืด', format: 'text', content: 'เสียงนาฬิกาปลุกดังขึ้นในห้องเช่าเล็กๆ...\n\nคิมฮยอนลืมตาขึ้นช้าๆ มือของเขายังสั่นเล็กน้อย แต่เมื่อมองไปยังกระจกเงา เขากลับพบว่าตัวเองย้อนกลับมาในวัย 20 ปีอีกครั้ง\n\n"คราวนี้... ฉันจะไม่ยอมเป็นหมากให้ใครอีกต่อไป"\n\nหน้าต่างระบบสีม่วงเรืองแสงปรากฏขึ้นตรงหน้า พร้อมข้อความต้อนรับผู้ครองบัลลังก์เงา', updatedAt: Date.now() - 1000 * 60 * 120 },
+                    { id: 's1_c2', num: 'ตอนที่ 2', name: 'พันธสัญญาแรก', format: 'text', content: 'ประตูมิติสีดำเปิดออกกลางใจเมือง...\n\nผู้คนต่างวิ่งหนีเอาชีวิตรอด มีเพียงคิมฮยอนที่เดินสวนกระแสผู้คนเข้าไปอย่างใจเย็น เพราะเขารู้ดีว่าข้างในนั้นมี "แก่นแท้แห่งเงา" ชิ้นแรกซ่อนอยู่', updatedAt: Date.now() - 1000 * 60 * 15 }
+                ]
+            },
+            {
+                id: 's2',
+                title: 'คู่มือเอาตัวรอดในโลกเวทมนตร์ 101',
+                author: 'นักเขียนนิรนาม',
+                type: 'E-Book',
+                status: 'จบแล้ว',
+                rating: 9.4,
+                views: 94200,
+                isColor: false,
+                isFeatured: true,
+                genres: ['นิยาย/E-book', 'แฟนตาซี', 'คอมเมดี้'],
+                cover: makeSvgCover('เอาตัวรอด 101', '#1e3a8a', '#4c1d95', 'E-BOOK'),
+                synopsis: 'E-book อ่านเพลินว่าด้วยเรื่องของพนักงานออฟฟิศที่ทะลุมิติมาเป็นตัวประกอบสุดกากในนิยายแฟนตาซี ต้องใช้สกิลบัญชีเอาตัวรอดจากจอมมาร',
+                updatedAt: Date.now() - 1000 * 60 * 45,
+                chapters: [
+                    { id: 's2_c1', num: 'บทที่ 1', name: 'งบดุลของปราสาทจอมมาร', format: 'text', content: 'บทที่ 1: เมื่อผมต้องมาตรวจบัญชีให้จอมมาร\n\nใครจะไปคิดว่าการยื่นใบลาออกจะจบลงด้วยการโดนรถบรรทุกชนแล้วโผล่มาอยู่ในห้องโถงหินอ่อน ที่มีจอมมารสูงสองเมตรนั่งจ้องหน้าอยู่\n\n"เจ้าบอกว่าลดค่าใช้จ่ายกองทัพได้ 30% งั้นรึ?"\n"ใช่ครับท่าน แค่ตัดงบซ่อมกำแพงที่ไม่จำเป็นออกก่อนเลยครับ"', updatedAt: Date.now() - 1000 * 60 * 45 }
+                ]
+            },
+            {
+                id: 's3',
+                title: 'ยอดยุทธ์สยบเก้าสวรรค์',
+                author: 'หลงเทียน',
+                type: 'Manhua',
+                status: 'ยังไม่จบ',
+                rating: 9.1,
+                views: 72500,
+                isColor: true,
+                isFeatured: false,
+                genres: ['กำลังภายใน', 'แฟนตาซี', 'พระเอกเทพ'],
+                cover: makeSvgCover('สยบเก้าสวรรค์', '#064e3b', '#1e293b', 'MANHUA'),
+                synopsis: 'เด็กหนุ่มไร้พลังปราณผู้ถูกดูแคลน บังเอิญปลดผนึกคัมภีร์โบราณและก้าวสู่เส้นทางแห่งยอดยุทธ์ผู้สั่นสะเทือนเก้าชั้นฟ้า',
+                updatedAt: Date.now() - 1000 * 60 * 180,
+                chapters: [
+                    { id: 's3_c1', num: 'ตอนที่ 1', name: 'คัมภีร์ใต้ต้นท้อ', format: 'text', content: 'แสงสีทองพุ่งทะลุท้องฟ้ายามราตรี...\n\nหลินฟานจ้องมองม้วนคัมภีร์โบราณในมือ เสียงอันทรงพลังดังก้องขึ้นในจิตใจของเขา', updatedAt: Date.now() - 1000 * 60 * 180 }
+                ]
+            },
+            {
+                id: 's4',
+                title: 'บันทึกคดีปริศนาแห่งโตเกียว',
+                author: 'Kurogane',
+                type: 'นิยาย',
+                status: 'ยังไม่จบ',
+                rating: 9.3,
+                views: 51800,
+                isColor: false,
+                isFeatured: true,
+                genres: ['นิยาย/E-book', 'จิตวิทยา', 'สืบสวน'],
+                cover: makeSvgCover('คดีปริศนาโตเกียว', '#111827', '#374151', 'NOVEL'),
+                synopsis: 'นักสืบหนุ่มผู้มองเห็นความทรงจำจากสิ่งของ ต้องร่วมมือกับตำรวจสาวเพื่อไขคดีฆาตกรรมต่อเนื่องกลางกรุงโตเกียว',
+                updatedAt: Date.now() - 1000 * 60 * 300,
+                chapters: [
+                    { id: 's4_c1', num: 'ตอนที่ 1', name: 'นาฬิกาที่หยุดเดิน', format: 'text', content: 'ฝนตกหนักในย่านชินจูกุ...\n\nเข็มนาฬิกาข้อมือเรือนนั้นหยุดนิ่งอยู่ที่เวลา 23:14 น. ซึ่งเป็นเวลาเดียวกับที่ไฟทั้งตึกดับลง', updatedAt: Date.now() - 1000 * 60 * 300 }
+                ]
+            }
+        ];
+
+        // ==================== APP STATE ====================
+        let state = {
+            series: [],
+            settings: { ...DEFAULT_SETTINGS },
+            bookmarks: [],
+            history: {}, // { seriesId: { chapterId, chapterNum, updatedAt } }
+            isAdmin: false,
+            currentGenre: 'ทั้งหมด',
+            searchQuery: '',
+            currentSlide: 0,
+            latestVisibleCount: 6,
+            rankTab: 'weekly',
+            activeSeriesId: null,
+            activeChapterId: null,
+            readerFontSize: 18,
+            readerTheme: 'dark'
+        };
+
+        let slideTimer = null;
+
+        // ==================== DATA PERSISTENCE (FIREBASE + LOCAL FALLBACK) ====================
+        async function loadAllData() {
+            // Load user preferences locally
+            try {
+                state.bookmarks = JSON.parse(localStorage.getItem(LS_KEYS.BOOKMARKS) || '[]');
+                state.history = JSON.parse(localStorage.getItem(LS_KEYS.HISTORY) || '{}');
+                state.isAdmin = localStorage.getItem(LS_KEYS.ADMIN_LOGGED_IN) === 'true';
+                state.readerFontSize = parseInt(localStorage.getItem(LS_KEYS.READER_FONT) || '18', 10);
+                state.readerTheme = localStorage.getItem(LS_KEYS.READER_THEME) || 'dark';
+            } catch (e) {}
+
+            if (db) {
+                try {
+                    // Load settings
+                    const cfgSnap = await getDoc(doc(db, 'ebook666_settings', 'main'));
+                    if (cfgSnap.exists()) {
+                        state.settings = { ...DEFAULT_SETTINGS, ...cfgSnap.data() };
+                    } else {
+                        await setDoc(doc(db, 'ebook666_settings', 'main'), DEFAULT_SETTINGS);
+                    }
+
+                    // Load series
+                    const seriesSnap = await getDocs(collection(db, 'ebook666_series'));
+                    if (seriesSnap.empty) {
+                        // Seed initial demo data to Firebase
+                        for (const s of DEFAULT_SERIES) {
+                            await saveSeriesToBackend(s);
+                        }
+                        state.series = structuredClone(DEFAULT_SERIES);
+                    } else {
+                        const list = [];
+                        seriesSnap.forEach(d => list.push({ id: d.id, ...d.data(), chapters: [] }));
+
+                        // Load chapters
+                        const chapSnap = await getDocs(collection(db, 'ebook666_chapters'));
+                        const chapMap = {};
+                        chapSnap.forEach(d => {
+                            const c = { id: d.id, ...d.data() };
+                            if (!chapMap[c.seriesId]) chapMap[c.seriesId] = [];
+                            chapMap[c.seriesId].push(c);
+                        });
+
+                        list.forEach(s => {
+                            s.chapters = (chapMap[s.id] || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                        });
+                        state.series = list;
+                    }
+                    showToast('เชื่อมต่อฐานข้อมูล Firebase สำเร็จ', 'success');
+                } catch (err) {
+                    console.error('Firebase load error:', err);
+                    showToast('โหลดจาก Firebase ไม่สำเร็จ ใช้ข้อมูลสำรองในเครื่องแทน', 'error');
+                    loadFromLocalStorage();
+                }
+            } else {
+                loadFromLocalStorage();
+            }
+
+            applyThemeFromStorage();
+            applySiteSettings();
+            updateBookmarkBadge();
+            updateAdminNavUI();
+            renderPortal();
+            startSliderAutoplay();
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const savedSeries = localStorage.getItem(LS_KEYS.SERIES);
+                const savedSettings = localStorage.getItem(LS_KEYS.SETTINGS);
+                state.series = savedSeries ? JSON.parse(savedSeries) : structuredClone(DEFAULT_SERIES);
+                state.settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+                if (!savedSeries) localStorage.setItem(LS_KEYS.SERIES, JSON.stringify(state.series));
+            } catch (e) {
+                state.series = structuredClone(DEFAULT_SERIES);
+            }
+        }
+
+        function saveSeriesLocal() {
+            try {
+                localStorage.setItem(LS_KEYS.SERIES, JSON.stringify(state.series));
+            } catch (e) {
+                showToast('พื้นที่ในเบราว์เซอร์เต็ม แนะนำให้ต่อ Firebase หรือลดขนาดรูป', 'error');
+            }
+        }
+
+        async function saveSeriesToBackend(seriesObj) {
+            saveSeriesLocal();
+            if (!db) return;
+            const { chapters, ...meta } = seriesObj;
+            await setDoc(doc(db, 'ebook666_series', seriesObj.id), meta);
+            if (Array.isArray(chapters)) {
+                for (let i = 0; i < chapters.length; i++) {
+                    const ch = chapters[i];
+                    await setDoc(doc(db, 'ebook666_chapters', ch.id), {
+                        ...ch,
+                        seriesId: seriesObj.id,
+                        createdAt: ch.createdAt || (Date.now() + i)
+                    });
+                }
+            }
+        }
+
+        async function deleteSeriesFromBackend(seriesId) {
+            saveSeriesLocal();
+            if (!db) return;
+            await deleteDoc(doc(db, 'ebook666_series', seriesId));
+            const chapSnap = await getDocs(collection(db, 'ebook666_chapters'));
+            const batch = writeBatch(db);
+            chapSnap.forEach(d => {
+                if (d.data().seriesId === seriesId) batch.delete(d.ref);
+            });
+            await batch.commit();
+        }
+
+        async function saveChapterToBackend(seriesId, chapterObj) {
+            saveSeriesLocal();
+            if (!db) return;
+            await setDoc(doc(db, 'ebook666_chapters', chapterObj.id), {
+                ...chapterObj,
+                seriesId,
+                createdAt: chapterObj.createdAt || Date.now()
+            });
+            const s = state.series.find(x => x.id === seriesId);
+            if (s) {
+                await setDoc(doc(db, 'ebook666_series', seriesId), { updatedAt: s.updatedAt }, { merge: true });
+            }
+        }
+
+        async function deleteChapterFromBackend(chapterId) {
+            saveSeriesLocal();
+            if (!db) return;
+            await deleteDoc(doc(db, 'ebook666_chapters', chapterId));
+        }
+
+        // ==================== UTILITIES ====================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-portal-darkcard text-white border border-portal-accent/50'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-slide-up ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function formatViews(num) {
+            const n = Number(num) || 0;
+            if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+            return String(n);
+        }
+
+        function timeAgo(ts) {
+            const diff = Math.max(0, Date.now() - (ts || Date.now()));
+            const mins = Math.floor(diff / 60000);
+            if (mins < 1) return 'เมื่อสักครู่';
+            if (mins < 60) return `${mins} นาทีที่แล้ว`;
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return `${hrs} ชม.ที่แล้ว`;
+            return `${Math.floor(hrs / 24)} วันที่แล้ว`;
+        }
+
+        // ==================== THEME & SETTINGS ====================
+        function applyThemeFromStorage() {
+            const saved = localStorage.getItem(LS_KEYS.THEME) || 'dark';
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (saved === 'dark') {
+                html.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-sm';
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-sm';
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(LS_KEYS.THEME, isDark ? 'dark' : 'light');
+            applyThemeFromStorage();
+        }
+
+        function applySiteSettings() {
+            const { siteName, pageName, fbUrl, announcement } = state.settings;
+            document.querySelectorAll('.site-brand-name').forEach(el => el.textContent = siteName);
+            document.querySelectorAll('.site-page-name').forEach(el => el.textContent = pageName);
+            document.getElementById('top-announcement-text').textContent = announcement;
+            ['top-fb-badge', 'nav-fb-link', 'sidebar-fb-btn', 'footer-fb-anchor'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = fbUrl || 'https://facebook.com';
+            });
+            document.title = `${siteName} | อ่าน E-book นิยาย และมังงะฟรี โดยเพจ ${pageName}`;
+        }
+
+        // ==================== NAVIGATION & VIEWS ====================
+        function showView(viewId) {
+            ['portal-view', 'detail-view', 'reader-view', 'admin-view'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            resetAllFilters(false);
+            showView('portal-view');
+            renderPortal();
+        }
+
+        // ==================== GENRE STRIP & SEARCH ====================
+        function getAllGenres() {
+            const base = ['ทั้งหมด', 'นิยาย/E-book', 'มังงะเกาหลี (Manhwa)', 'แฟนตาซี', 'พระเอกเทพ', 'แอ็กชัน', 'กำลังภายใน', 'จิตวิทยา', 'คอมเมดี้'];
+            const extra = new Set(base);
+            state.series.forEach(s => (s.genres || []).forEach(g => extra.add(g)));
+            return Array.from(extra);
+        }
+
+        function renderGenrePills() {
+            const container = document.getElementById('genre-pills-container');
+            const genres = getAllGenres();
+            container.innerHTML = genres.map(g => {
+                const active = state.currentGenre === g;
+                return `<button onclick="selectGenre('${escapeHtml(g)}')" class="shrink-0 px-3.5 py-1.5 rounded-full transition ${active ? 'bg-portal-accent text-white shadow' : 'bg-white dark:bg-portal-darkcard text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-portal-darkborder hover:border-portal-accent'}">${escapeHtml(g)}</button>`;
+            }).join('');
+        }
+
+        function selectGenre(genre) {
+            state.currentGenre = genre;
+            showView('portal-view');
+            renderGenrePills();
+            applyFiltersUI();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.trim();
+            document.getElementById('global-search-input').value = val;
+            document.getElementById('mobile-search-input').value = val;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery);
+            showView('portal-view');
+            applyFiltersUI();
+        }
+
+        function clearSearch() {
+            handleSearch('');
+        }
+
+        function resetAllFilters(rerender = true) {
+            state.currentGenre = 'ทั้งหมด';
+            state.searchQuery = '';
+            document.getElementById('global-search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            if (rerender) {
+                renderGenrePills();
+                applyFiltersUI();
+            }
+        }
+
+        function applyFiltersUI() {
+            const isFiltering = state.currentGenre !== 'ทั้งหมด' || state.searchQuery !== '';
+            const filterSec = document.getElementById('active-filter-section');
+            const sliderSec = document.getElementById('featured-slider-section');
+            const mainCols = document.getElementById('main-portal-columns');
+
+            if (!isFiltering) {
+                filterSec.classList.add('hidden');
+                sliderSec.classList.remove('hidden');
+                mainCols.classList.remove('hidden');
+                return;
+            }
+
+            filterSec.classList.remove('hidden');
+            sliderSec.classList.add('hidden');
+            mainCols.classList.add('hidden');
+
+            const q = state.searchQuery.toLowerCase();
+            const matched = state.series.filter(s => {
+                const matchGenre = state.currentGenre === 'ทั้งหมด' ||
+                    (s.genres || []).includes(state.currentGenre) ||
+                    (state.currentGenre === 'มังงะเกาหลี (Manhwa)' && s.type === 'Manhwa') ||
+                    (state.currentGenre === 'นิยาย/E-book' && (s.type === 'E-Book' || s.type === 'นิยาย'));
+                const matchQuery = !q ||
+                    s.title.toLowerCase().includes(q) ||
+                    s.author.toLowerCase().includes(q) ||
+                    (s.genres || []).some(g => g.toLowerCase().includes(q));
+                return matchGenre && matchQuery;
+            });
+
+            document.getElementById('active-filter-title').textContent = state.searchQuery
+                ? `ผลการค้นหา "${state.searchQuery}"`
+                : `หมวดหมู่: ${state.currentGenre}`;
+            document.getElementById('active-filter-count').textContent = `${matched.length} เรื่อง`;
+
+            const grid = document.getElementById('filtered-results-grid');
+            if (matched.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500">ไม่พบเรื่องที่ตรงกับคำค้นหา</div>`;
+            } else {
+                grid.innerHTML = matched.map(renderSeriesCard).join('');
+            }
+        }
+
+        // ==================== PORTAL RENDERING ====================
+        function renderPortal() {
+            renderGenrePills();
+            renderFeaturedSlider();
+            renderPopularGrid();
+            renderLatestUpdates();
+            renderCategorySections();
+            renderTop10();
+            applyFiltersUI();
+        }
+
+        function renderSeriesCard(s) {
+            const chapCount = (s.chapters || []).length;
+            const latestChap = chapCount > 0 ? s.chapters[chapCount - 1].num : 'ยังไม่มีตอน';
+            return `
+            <div onclick="openSeriesDetail('${s.id}')" class="group cursor-pointer flex flex-col">
+                <div class="cover-zoom-wrap relative aspect-[3/4.2] rounded-xl bg-gray-200 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder shadow-sm mb-2">
+                    <img src="${s.cover}" alt="${escapeHtml(s.title)}" class="cover-art w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute top-2 left-2 flex flex-wrap gap-1">
+                        <span class="px-1.5 py-0.5 rounded bg-portal-accent/90 text-white text-[10px] font-bold">${escapeHtml(s.type)}</span>
+                        ${s.isColor ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-bold">สี</span>' : ''}
+                    </div>
+                    <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] text-white font-medium">
+                        <span class="px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm truncate max-w-[70%]">${escapeHtml(latestChap)}</span>
+                        <span class="flex items-center gap-0.5 text-amber-400 font-bold"><i class="fa-solid fa-star"></i> ${s.rating}</span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-xs sm:text-sm line-clamp-2 group-hover:text-portal-accent transition leading-snug">${escapeHtml(s.title)}</h3>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">${escapeHtml(s.author)}</span>
+            </div>`;
+        }
+
+        function renderFeaturedSlider() {
+            const featured = state.series.filter(s => s.isFeatured);
+            const list = featured.length ? featured : state.series.slice(0, 3);
+            if (!list.length) return;
+            if (state.currentSlide >= list.length) state.currentSlide = 0;
+
+            const s = list[state.currentSlide];
+            const container = document.getElementById('featured-slide-container');
+            container.innerHTML = `
+                <div class="absolute inset-0 bg-cover bg-center opacity-20 blur-xl scale-110" style="background-image:url('${s.cover}')"></div>
+                <div class="relative z-10 w-full p-6 sm:p-10 flex flex-col sm:flex-row items-center gap-6">
+                    <img onclick="openSeriesDetail('${s.id}')" src="${s.cover}" alt="${escapeHtml(s.title)}" class="w-36 sm:w-44 aspect-[3/4.2] object-cover rounded-xl shadow-2xl border-2 border-white/20 cursor-pointer hover:scale-105 transition shrink-0">
+                    <div class="text-center sm:text-left max-w-2xl">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-portal-crimson text-white text-[10px] font-bold uppercase tracking-wider">เรื่องแนะนำ</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-portal-accent/20 text-portal-accent text-[10px] font-bold">${escapeHtml(s.type)}</span>
+                            <span class="text-xs text-amber-400 font-bold"><i class="fa-solid fa-star mr-1"></i>${s.rating}</span>
+                        </div>
+                        <h2 onclick="openSeriesDetail('${s.id}')" class="text-xl sm:text-3xl font-bold mb-2 cursor-pointer hover:text-portal-accent transition">${escapeHtml(s.title)}</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 line-clamp-3 mb-4">${escapeHtml(s.synopsis)}</p>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                            <button onclick="openSeriesDetail('${s.id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-portal-crimson text-white text-xs sm:text-sm font-bold shadow hover:brightness-110 transition">
+                                <i class="fa-solid fa-book-open mr-1.5"></i> อ่านฟรีเลย
+                            </button>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">โดย ${escapeHtml(s.author)}</span>
+                        </div>
+                    </div>
+                </div>`;
+
+            document.getElementById('slider-dots').innerHTML = list.map((_, i) => `
+                <button onclick="goToSlide(${i})" class="h-2 rounded-full transition-all ${i === state.currentSlide ? 'w-6 bg-portal-accent' : 'w-2 bg-gray-400/50'}"></button>
+            `).join('');
+        }
+
+        function prevSlide() {
+            const featured = state.series.filter(s => s.isFeatured);
+            const len = featured.length || Math.min(3, state.series.length);
+            if (!len) return;
+            state.currentSlide = (state.currentSlide - 1 + len) % len;
+            renderFeaturedSlider();
+        }
+
+        function nextSlide() {
+            const featured = state.series.filter(s => s.isFeatured);
+            const len = featured.length || Math.min(3, state.series.length);
+            if (!len) return;
+            state.currentSlide = (state.currentSlide + 1) % len;
+            renderFeaturedSlider();
+        }
+
+        function goToSlide(idx) {
+            state.currentSlide = idx;
+            renderFeaturedSlider();
+        }
+
+        function startSliderAutoplay() {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, 5500);
+        }
+
+        function renderPopularGrid() {
+            const sorted = [...state.series].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 4);
+            document.getElementById('popular-grid').innerHTML = sorted.map(renderSeriesCard).join('');
+        }
+
+        function renderLatestUpdates() {
+            const sorted = [...state.series].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            const shown = sorted.slice(0, state.latestVisibleCount);
+            const grid = document.getElementById('latest-updates-grid');
+
+            grid.innerHTML = shown.map(s => {
+                const chaps = [...(s.chapters || [])].slice(-2).reverse();
+                return `
+                <div class="flex gap-3 p-3 rounded-xl bg-gray-50 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder hover:border-portal-accent transition">
+                    <img onclick="openSeriesDetail('${s.id}')" src="${s.cover}" alt="${escapeHtml(s.title)}" class="w-20 h-28 object-cover rounded-lg cursor-pointer shrink-0">
+                    <div class="flex-grow min-w-0 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded bg-portal-accent/15 text-portal-accent text-[10px] font-bold">${escapeHtml(s.type)}</span>
+                                <span class="text-[10px] text-gray-400">${timeAgo(s.updatedAt)}</span>
+                            </div>
+                            <h3 onclick="openSeriesDetail('${s.id}')" class="font-bold text-sm truncate cursor-pointer hover:text-portal-accent transition">${escapeHtml(s.title)}</h3>
+                        </div>
+                        <div class="space-y-1 mt-2">
+                            ${chaps.length ? chaps.map(c => `
+                                <button onclick="openReader('${s.id}', '${c.id}')" class="w-full flex items-center justify-between px-2.5 py-1 rounded-lg bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder hover:border-portal-accent text-xs transition">
+                                    <span class="truncate font-medium">${escapeHtml(c.num)} ${c.name ? '- ' + escapeHtml(c.name) : ''}</span>
+                                    <span class="text-[10px] text-emerald-500 font-bold shrink-0 ml-2">ฟรี</span>
+                                </button>
+                            `).join('') : '<span class="text-xs text-gray-400">ยังไม่มีตอน</span>'}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('load-more-container').classList.toggle('hidden', state.latestVisibleCount >= sorted.length);
+        }
+
+        function loadMoreLatest() {
+            state.latestVisibleCount += 6;
+            renderLatestUpdates();
+        }
+
+        function renderCategorySections() {
+            const ebooks = state.series.filter(s => s.type === 'E-Book' || s.type === 'นิยาย').slice(0, 4);
+            const mangas = state.series.filter(s => ['Manhwa', 'Manhua', 'Manga'].includes(s.type)).slice(0, 4);
+            document.getElementById('ebook-category-grid').innerHTML = ebooks.length
+                ? ebooks.map(renderSeriesCard).join('')
+                : '<p class="col-span-full text-xs text-gray-400">ยังไม่มีรายการในหมวดนี้</p>';
+            document.getElementById('manga-category-grid').innerHTML = mangas.length
+                ? mangas.map(renderSeriesCard).join('')
+                : '<p class="col-span-full text-xs text-gray-400">ยังไม่มีรายการในหมวดนี้</p>';
+        }
+
+        function switchRankTab(tab) {
+            state.rankTab = tab;
+            ['weekly', 'monthly', 'alltime'].forEach(t => {
+                const btn = document.getElementById(`rank-tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'rank-tab-btn py-1.5 rounded-lg bg-portal-accent text-white shadow transition';
+                } else {
+                    btn.className = 'rank-tab-btn py-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition';
+                }
+            });
+            renderTop10();
+        }
+
+        function renderTop10() {
+            const list = [...state.series].sort((a, b) => {
+                if (state.rankTab === 'weekly') return (b.views || 0) - (a.views || 0);
+                if (state.rankTab === 'monthly') return (b.rating || 0) - (a.rating || 0);
+                return ((b.views || 0) * (b.rating || 1)) - ((a.views || 0) * (a.rating || 1));
+            }).slice(0, 10);
+
+            document.getElementById('top10-list-container').innerHTML = list.map((s, idx) => {
+                const rankColor = idx === 0 ? 'bg-amber-400 text-black' : idx === 1 ? 'bg-gray-300 text-black' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-gray-200 dark:bg-portal-darkbg text-gray-500';
+                return `
+                <div onclick="openSeriesDetail('${s.id}')" class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-portal-darkbg cursor-pointer transition group">
+                    <span class="w-6 h-6 rounded-lg ${rankColor} text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <img src="${s.cover}" alt="${escapeHtml(s.title)}" class="w-10 h-14 object-cover rounded-lg shrink-0">
+                    <div class="min-w-0 flex-grow">
+                        <h4 class="text-xs font-bold truncate group-hover:text-portal-accent transition">${escapeHtml(s.title)}</h4>
+                        <div class="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
+                            <span><i class="fa-solid fa-eye mr-0.5"></i>${formatViews(s.views)}</span>
+                            <span class="text-amber-500"><i class="fa-solid fa-star mr-0.5"></i>${s.rating}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ==================== SERIES DETAIL VIEW ====================
+        function openSeriesDetail(seriesId) {
+            const s = state.series.find(x => x.id === seriesId);
+            if (!s) return;
+            state.activeSeriesId = seriesId;
+            document.getElementById('detail-breadcrumb-title').textContent = s.title;
+
+            const isBookmarked = state.bookmarks.includes(seriesId);
+            const chaps = s.chapters || [];
+            const lastRead = state.history[seriesId];
+
+            document.getElementById('detail-content-wrapper').innerHTML = `
+                <div class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-5 sm:p-7 shadow-sm mb-6">
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <img src="${s.cover}" alt="${escapeHtml(s.title)}" class="w-44 sm:w-52 aspect-[3/4.2] object-cover rounded-xl shadow-lg mx-auto sm:mx-0 shrink-0">
+                        <div class="flex-grow">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-portal-accent text-white text-xs font-bold">${escapeHtml(s.type)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-bold">${escapeHtml(s.status)}</span>
+                                <span class="text-xs font-bold text-amber-500"><i class="fa-solid fa-star mr-1"></i>${s.rating} / 10</span>
+                                <span class="text-xs text-gray-500"><i class="fa-solid fa-eye mr-1"></i>${formatViews(s.views)}</span>
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-bold mb-1.5">${escapeHtml(s.title)}</h1>
+                            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">ผู้แต่ง / ผู้แปล: <strong class="text-gray-800 dark:text-gray-200">${escapeHtml(s.author)}</strong></p>
+
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${(s.genres || []).map(g => `<button onclick="selectGenre('${escapeHtml(g)}')" class="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-portal-darkbg text-xs hover:text-portal-accent transition">#${escapeHtml(g)}</button>`).join('')}
+                            </div>
+
+                            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-6">${escapeHtml(s.synopsis)}</p>
+
+                            <div class="flex flex-wrap gap-3">
+                                ${chaps.length ? `
+                                    <button onclick="openReader('${s.id}', '${chaps[0].id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-portal-crimson text-white font-bold text-sm shadow hover:brightness-110 transition">
+                                        <i class="fa-solid fa-play mr-1.5"></i> อ่านตอนแรก
+                                    </button>
+                                    ${lastRead ? `
+                                        <button onclick="openReader('${s.id}', '${lastRead.chapterId}')" class="px-5 py-2.5 rounded-xl bg-amber-500 text-black font-bold text-sm shadow hover:brightness-110 transition">
+                                            <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> อ่านต่อ (${escapeHtml(lastRead.chapterNum)})
+                                        </button>
+                                    ` : ''}
+                                ` : ''}
+                                <button onclick="toggleBookmark('${s.id}')" class="px-4 py-2.5 rounded-xl border ${isBookmarked ? 'bg-portal-accent text-white border-portal-accent' : 'bg-gray-100 dark:bg-portal-darkbg border-gray-300 dark:border-portal-darkborder'} text-sm font-semibold transition">
+                                    <i class="fa-solid fa-bookmark mr-1.5"></i> ${isBookmarked ? 'บันทึกแล้ว' : 'เพิ่มในบุ๊กมาร์ก'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-portal-darkcard rounded-2xl border border-gray-200 dark:border-portal-darkborder p-5 sm:p-6 shadow-sm">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-portal-accent"></i> สารบัญตอนทั้งหมด (${chaps.length} ตอน)
+                    </h2>
+                    ${chaps.length ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${[...chaps].reverse().map(c => `
+                                <button onclick="openReader('${s.id}', '${c.id}')" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder hover:border-portal-accent text-left transition">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-sm truncate">${escapeHtml(c.num)}</div>
+                                        ${c.name ? `<div class="text-xs text-gray-500 truncate">${escapeHtml(c.name)}</div>` : ''}
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-500 text-xs font-bold shrink-0 ml-2">อ่านฟรี</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : '<p class="text-sm text-gray-500 py-4 text-center">ยังไม่มีตอนในเรื่องนี้</p>'}
+                </div>
+            `;
+
+            showView('detail-view');
+        }
+
+        // ==================== BUILT-IN READER ====================
+        function openReader(seriesId, chapterId) {
+            const s = state.series.find(x => x.id === seriesId);
+            if (!s) return;
+            const chaps = s.chapters || [];
+            const ch = chaps.find(c => c.id === chapterId) || chaps[0];
+            if (!ch) {
+                showToast('เรื่องนี้ยังไม่มีตอนให้อ่าน', 'error');
+                return;
+            }
+
+            state.activeSeriesId = seriesId;
+            state.activeChapterId = ch.id;
+
+            // Increment view count
+            s.views = (Number(s.views) || 0) + 1;
+            saveSeriesLocal();
+            if (db) {
+                setDoc(doc(db, 'ebook666_series', s.id), { views: s.views }, { merge: true }).catch(() => {});
+            }
+
+            // Save reading history
+            state.history[seriesId] = { chapterId: ch.id, chapterNum: ch.num, updatedAt: Date.now() };
+            localStorage.setItem(LS_KEYS.HISTORY, JSON.stringify(state.history));
+
+            document.getElementById('reader-series-title').textContent = s.title;
+            document.getElementById('reader-chapter-title').textContent = `${ch.num}${ch.name ? ' - ' + ch.name : ''}`;
+
+            const select = document.getElementById('reader-chapter-select');
+            select.innerHTML = chaps.map(c => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${escapeHtml(c.num)}${c.name ? ' - ' + escapeHtml(c.name) : ''}</option>`).join('');
+
+            const idx = chaps.findIndex(c => c.id === ch.id);
+            document.getElementById('reader-prev-btn').disabled = idx <= 0;
+            document.getElementById('reader-next-btn').disabled = idx >= chaps.length - 1;
+
+            const canvas = document.getElementById('reader-canvas');
+            if (ch.format === 'images') {
+                const imgs = Array.isArray(ch.images) ? ch.images : (ch.content || '').split('\n').map(x => x.trim()).filter(Boolean);
+                canvas.innerHTML = imgs.length
+                    ? `<div class="space-y-1">${imgs.map(url => `<img src="${url}" class="w-full max-w-3xl mx-auto rounded shadow" loading="lazy">`).join('')}</div>`
+                    : '<p class="text-center py-12 opacity-60">ไม่มีรูปภาพในตอนนี้</p>';
+            } else if (ch.format === 'pdf') {
+                const pdfSrc = ch.pdfUrl || ch.content || '';
+                canvas.innerHTML = pdfSrc
+                    ? `<iframe src="${pdfSrc}" class="w-full h-[78vh] rounded-xl border border-white/10 bg-white"></iframe>`
+                    : '<p class="text-center py-12 opacity-60">ไม่พบไฟล์ PDF</p>';
+            } else {
+                const paragraphs = String(ch.content || '').split('\n').map(p => p.trim() ? `<p class="mb-4 indent-6">${escapeHtml(p)}</p>` : '<div class="h-3"></div>').join('');
+                canvas.innerHTML = `
+                    <div class="max-w-3xl mx-auto font-reader leading-relaxed" style="font-size:${state.readerFontSize}px">
+                        <h1 class="text-xl sm:text-2xl font-bold mb-6 pb-3 border-b border-current/15">${escapeHtml(ch.num)}${ch.name ? ' : ' + escapeHtml(ch.name) : ''}</h1>
+                        <div>${paragraphs}</div>
+                    </div>`;
+            }
+
+            setReaderTheme(state.readerTheme);
+            document.getElementById('reader-font-label').textContent = state.readerFontSize + 'px';
+            showView('reader-view');
+            document.getElementById('reader-scroll-area').scrollTop = 0;
+        }
+
+        function closeReader() {
+            if (state.activeSeriesId) {
+                openSeriesDetail(state.activeSeriesId);
+            } else {
+                goHome();
+            }
+        }
+
+        function jumpToChapter(chapterId) {
+            openReader(state.activeSeriesId, chapterId);
+        }
+
+        function navigateChapter(dir) {
+            const s = state.series.find(x => x.id === state.activeSeriesId);
+            if (!s) return;
+            const chaps = s.chapters || [];
+            const idx = chaps.findIndex(c => c.id === state.activeChapterId);
+            const next = chaps[idx + dir];
+            if (next) openReader(s.id, next.id);
+        }
+
+        function changeReaderFontSize(delta) {
+            state.readerFontSize = Math.min(30, Math.max(14, state.readerFontSize + delta));
+            localStorage.setItem(LS_KEYS.READER_FONT, String(state.readerFontSize));
+            document.getElementById('reader-font-label').textContent = state.readerFontSize + 'px';
+            const textWrap = document.querySelector('#reader-canvas .font-reader');
+            if (textWrap) textWrap.style.fontSize = state.readerFontSize + 'px';
+        }
+
+        function setReaderTheme(theme) {
+            state.readerTheme = theme;
+            localStorage.setItem(LS_KEYS.READER_THEME, theme);
+            const rv = document.getElementById('reader-view');
+            rv.classList.remove('reader-theme-dark', 'reader-theme-sepia', 'reader-theme-light');
+            rv.classList.add(`reader-theme-${theme}`);
+        }
+
+        // ==================== BOOKMARKS ====================
+        function toggleBookmark(seriesId) {
+            const idx = state.bookmarks.indexOf(seriesId);
+            if (idx >= 0) {
+                state.bookmarks.splice(idx, 1);
+                showToast('นำออกจากบุ๊กมาร์กแล้ว');
+            } else {
+                state.bookmarks.push(seriesId);
+                showToast('เพิ่มลงในบุ๊กมาร์กแล้ว', 'success');
+            }
+            localStorage.setItem(LS_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+            updateBookmarkBadge();
+            if (state.activeSeriesId === seriesId && !document.getElementById('detail-view').classList.contains('hidden')) {
+                openSeriesDetail(seriesId);
+            }
+        }
+
+        function updateBookmarkBadge() {
+            document.getElementById('bookmark-count-badge').textContent = state.bookmarks.length;
+        }
+
+        function openBookmarksModal() {
+            const body = document.getElementById('bookmarks-modal-body');
+            const items = state.bookmarks.map(id => state.series.find(s => s.id === id)).filter(Boolean);
+            const historyKeys = Object.keys(state.history).filter(id => state.series.some(s => s.id === id));
+
+            let html = '';
+            if (items.length) {
+                html += '<h4 class="text-xs font-bold uppercase text-gray-400">เรื่องที่บันทึกไว้</h4>';
+                html += items.map(s => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder">
+                        <img src="${s.cover}" class="w-11 h-14 object-cover rounded-lg">
+                        <div class="flex-grow min-w-0">
+                            <div onclick="closeModal('bookmarks-modal');openSeriesDetail('${s.id}')" class="font-bold text-sm truncate cursor-pointer hover:text-portal-accent">${escapeHtml(s.title)}</div>
+                            <div class="text-xs text-gray-500">${escapeHtml(s.type)} • ${(s.chapters || []).length} ตอน</div>
+                        </div>
+                        <button onclick="toggleBookmark('${s.id}');openBookmarksModal()" class="text-red-500 hover:bg-red-500/10 p-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>`).join('');
+            }
+
+            if (historyKeys.length) {
+                html += '<h4 class="text-xs font-bold uppercase text-gray-400 pt-2">อ่านค้างไว้ล่าสุด</h4>';
+                html += historyKeys.map(id => {
+                    const s = state.series.find(x => x.id === id);
+                    const h = state.history[id];
+                    return `
+                    <div onclick="closeModal('bookmarks-modal');openReader('${s.id}', '${h.chapterId}')" class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-portal-darkbg border border-gray-200 dark:border-portal-darkborder cursor-pointer hover:border-portal-accent">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm truncate">${escapeHtml(s.title)}</div>
+                            <div class="text-xs text-amber-500">ค้างอยู่ที่: ${escapeHtml(h.chapterNum)}</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-portal-accent text-white text-xs font-semibold">อ่านต่อ</span>
+                    </div>`;
+                }).join('');
+            }
+
+            if (!html) {
+                html = '<p class="text-center text-sm text-gray-500 py-8">ยังไม่มีบุ๊กมาร์กหรือประวัติการอ่าน</p>';
+            }
+
+            body.innerHTML = html;
+            openModal('bookmarks-modal');
+        }
+
+        // ==================== MODALS ====================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // ==================== ADMIN AUTH & DASHBOARD ====================
+        function updateAdminNavUI() {
+            document.getElementById('admin-nav-label').textContent = state.isAdmin ? 'จัดการหลังบ้าน' : 'ระบบแอดมิน';
+        }
+
+        function handleAdminNavClick() {
+            if (state.isAdmin) {
+                openAdminDashboard();
+            } else {
+                openModal('admin-login-modal');
+            }
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === '1234') {
+                instantAdminLogin();
+            } else {
+                showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ค่าเริ่มต้น: admin / 1234)', 'error');
+            }
+        }
+
+        function instantAdminLogin() {
+            state.isAdmin = true;
+            localStorage.setItem(LS_KEYS.ADMIN_LOGGED_IN, 'true');
+            updateAdminNavUI();
+            closeModal('admin-login-modal');
+            openAdminDashboard();
+            showToast('เข้าสู่ระบบแอดมินแล้ว', 'success');
+        }
+
+        function logoutAdmin() {
+            state.isAdmin = false;
+            localStorage.removeItem(LS_KEYS.ADMIN_LOGGED_IN);
+            updateAdminNavUI();
+            goHome();
+            showToast('ออกจากระบบแอดมินแล้ว');
+        }
+
+        function openAdminDashboard() {
+            showView('admin-view');
+            renderAdminStats();
+            renderAdminSeriesTable();
+            populateAdminSeriesSelect();
+            renderAdminChaptersList();
+            loadAdminSettingsForm();
+        }
+
+        function renderAdminStats() {
+            const totalSeries = state.series.length;
+            const totalChaps = state.series.reduce((sum, s) => sum + (s.chapters || []).length, 0);
+            const totalViews = state.series.reduce((sum, s) => sum + (Number(s.views) || 0), 0);
+            const totalFeatured = state.series.filter(s => s.isFeatured).length;
+
+            document.getElementById('admin-stat-series').textContent = totalSeries;
+            document.getElementById('admin-stat-chapters').textContent = totalChaps;
+            document.getElementById('admin-stat-views').textContent = formatViews(totalViews);
+            document.getElementById('admin-stat-featured').textContent = totalFeatured;
+        }
+
+        function switchAdminTab(tab) {
+            ['series', 'chapters', 'settings'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`admtab-${t}`);
+                if (t === tab) {
+                    btn.className = 'adm-tab-btn px-4 py-2.5 rounded-xl bg-portal-accent text-white text-xs sm:text-sm font-semibold shadow transition';
+                } else {
+                    btn.className = 'adm-tab-btn px-4 py-2.5 rounded-xl bg-white dark:bg-portal-darkcard border border-gray-200 dark:border-portal-darkborder text-xs sm:text-sm font-semibold transition';
+                }
+            });
+        }
+
+        function renderAdminSeriesTable() {
+            const tbody = document.getElementById('admin-series-tbody');
+            tbody.innerHTML = state.series.map(s => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-portal-darkbg/60 transition">
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <img src="${s.cover}" class="w-10 h-14 object-cover rounded-lg shrink-0">
+                            <div>
+                                <div class="font-bold">${escapeHtml(s.title)}</div>
+                                <div class="text-xs text-gray-500">${escapeHtml(s.author)}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-portal-accent/15 text-portal-accent text-xs font-semibold">${escapeHtml(s.type)}</span></td>
+                    <td class="py-3 px-4">${(s.chapters || []).length} ตอน</td>
+                    <td class="py-3 px-4 text-xs">⭐ ${s.rating} • 👁 ${formatViews(s.views)}</td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        <button onclick="openSeriesModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-500 hover:bg-amber-500 hover:text-white text-xs font-semibold transition">แก้ไข</button>
+                        <button onclick="deleteSeries('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-500 hover:bg-red-500 hover:text-white text-xs font-semibold transition">ลบ</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== SERIES CRUD ====================
+        function openSeriesModal(seriesId = null) {
+            const s = seriesId ? state.series.find(x => x.id === seriesId) : null;
+            document.getElementById('series-modal-title').textContent = s ? 'แก้ไขข้อมูลเรื่อง' : 'เพิ่มเรื่องใหม่';
+            document.getElementById('edit-series-id').value = s ? s.id : '';
+            document.getElementById('edit-series-title').value = s ? s.title : '';
+            document.getElementById('edit-series-author').value = s ? s.author : '';
+            document.getElementById('edit-series-type').value = s ? s.type : 'E-Book';
+            document.getElementById('edit-series-status').value = s ? s.status : 'ยังไม่จบ';
+            document.getElementById('edit-series-rating').value = s ? s.rating : 9.2;
+            document.getElementById('edit-series-views').value = s ? s.views : 1500;
+            document.getElementById('edit-series-color').checked = s ? !!s.isColor : false;
+            document.getElementById('edit-series-featured').checked = s ? !!s.isFeatured : false;
+            document.getElementById('edit-series-genres').value = s ? (s.genres || []).join(', ') : '';
+            document.getElementById('edit-series-cover').value = s ? s.cover : '';
+            document.getElementById('edit-series-synopsis').value = s ? s.synopsis : '';
+            updateCoverPreview(s ? s.cover : '');
+            openModal('series-form-modal');
+        }
+
+        function updateCoverPreview(url) {
+            const box = document.getElementById('cover-preview-box');
+            const clearBtn = document.getElementById('clear-cover-btn');
+            if (url && url.trim()) {
+                box.innerHTML = `<img src="${url}" class="w-full h-full object-cover">`;
+                clearBtn.classList.remove('hidden');
+            } else {
+                box.innerHTML = '<i class="fa-regular fa-image text-lg"></i>';
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function clearUploadedCover() {
+            document.getElementById('edit-series-cover').value = '';
+            document.getElementById('edit-series-cover-file').value = '';
+            updateCoverPreview('');
+        }
+
+        function handleCoverFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressImageToDataUrl(file, 480, 0.78).then(dataUrl => {
+                document.getElementById('edit-series-cover').value = dataUrl;
+                updateCoverPreview(dataUrl);
+                showToast('อัปโหลดรูปปกเรียบร้อย', 'success');
+            });
+        }
+
+        function compressImageToDataUrl(file, maxWidth = 800, quality = 0.78) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function saveSeriesForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-series-id').value || ('s_' + Date.now());
+            const existing = state.series.find(x => x.id === id);
+            const title = document.getElementById('edit-series-title').value.trim();
+            const type = document.getElementById('edit-series-type').value;
+            const coverInput = document.getElementById('edit-series-cover').value.trim();
+
+            const seriesObj = {
+                id,
+                title,
+                author: document.getElementById('edit-series-author').value.trim(),
+                type,
+                status: document.getElementById('edit-series-status').value,
+                rating: parseFloat(document.getElementById('edit-series-rating').value) || 9.0,
+                views: parseInt(document.getElementById('edit-series-views').value, 10) || 0,
+                isColor: document.getElementById('edit-series-color').checked,
+                isFeatured: document.getElementById('edit-series-featured').checked,
+                genres: document.getElementById('edit-series-genres').value.split(',').map(x => x.trim()).filter(Boolean),
+                cover: coverInput || makeSvgCover(title, '#311042', '#7f1d1d', type.toUpperCase()),
+                synopsis: document.getElementById('edit-series-synopsis').value.trim(),
+                updatedAt: Date.now(),
+                chapters: existing ? existing.chapters : []
+            };
+
+            if (existing) {
+                Object.assign(existing, seriesObj);
+            } else {
+                state.series.unshift(seriesObj);
+            }
+
+            await saveSeriesToBackend(seriesObj);
+            closeModal('series-form-modal');
+            openAdminDashboard();
+            showToast('บันทึกข้อมูลเรื่องเรียบร้อย', 'success');
+        }
+
+        async function deleteSeries(seriesId) {
+            if (!confirm('ยืนยันการลบเรื่องนี้และตอนทั้งหมด?')) return;
+            state.series = state.series.filter(x => x.id !== seriesId);
+            await deleteSeriesFromBackend(seriesId);
+            openAdminDashboard();
+            showToast('ลบเรื่องเรียบร้อยแล้ว');
+        }
+
+        // ==================== CHAPTERS CRUD ====================
+        function populateAdminSeriesSelect() {
+            const sel = document.getElementById('admin-chapter-series-select');
+            const prev = sel.value;
+            sel.innerHTML = state.series.map(s => `<option value="${s.id}">${escapeHtml(s.title)} (${(s.chapters || []).length} ตอน)</option>`).join('');
+            if (prev && state.series.some(s => s.id === prev)) sel.value = prev;
+        }
+
+        function renderAdminChaptersList() {
+            const seriesId = document.getElementById('admin-chapter-series-select').value;
+            const s = state.series.find(x => x.id === seriesId);
+            const listEl = document.getElementById('admin-chapters-list');
+            if (!s || !(s.chapters || []).length) {
+                listEl.innerHTML = '<div class="p-8 text-center text-sm text-gray-500">ยังไม่มีตอนในเรื่องนี้ กดปุ่ม "เพิ่ม / อัปโหลดไฟล์ตอนใหม่" ด้านบนได้เลย</div>';
+                return;
+            }
+            listEl.innerHTML = [...s.chapters].reverse().map(c => `
+                <div class="p-4 flex items-center justify-between gap-3 hover:bg-gray-50 dark:hover:bg-portal-darkbg/50">
+                    <div class="min-w-0">
+                        <div class="font-bold text-sm">${escapeHtml(c.num)} ${c.name ? '- ' + escapeHtml(c.name) : ''}</div>
+                        <div class="text-xs text-gray-500">รูปแบบ: ${escapeHtml(c.format || 'text')} • อัปเดต ${timeAgo(c.updatedAt)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openReader('${s.id}', '${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-portal-accent/15 text-portal-accent text-xs font-semibold">ดูหน้าอ่าน</button>
+                        <button onclick="openChapterModal('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-semibold">แก้ไข</button>
+                        <button onclick="deleteChapter('${s.id}', '${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-500 text-xs font-semibold">ลบ</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleChapterFormatUI() {
+            const fmt = document.getElementById('edit-chapter-format').value;
+            document.getElementById('chapter-input-text-wrap').classList.toggle('hidden', fmt !== 'text');
+            document.getElementById('chapter-input-images-wrap').classList.toggle('hidden', fmt !== 'images');
+            document.getElementById('chapter-input-pdf-wrap').classList.toggle('hidden', fmt !== 'pdf');
+        }
+
+        function openChapterModal(chapterId = null) {
+            const seriesId = document.getElementById('admin-chapter-series-select').value;
+            const s = state.series.find(x => x.id === seriesId);
+            if (!s) {
+                showToast('กรุณาสร้างเรื่องก่อนเพิ่มตอน', 'error');
+                return;
+            }
+            const ch = chapterId ? (s.chapters || []).find(c => c.id === chapterId) : null;
+            document.getElementById('chapter-modal-title').textContent = ch ? 'แก้ไขตอน' : `เพิ่มตอนใหม่: ${s.title}`;
+            document.getElementById('edit-chapter-id').value = ch ? ch.id : '';
+            document.getElementById('edit-chapter-num').value = ch ? ch.num : `ตอนที่ ${(s.chapters || []).length + 1}`;
+            document.getElementById('edit-chapter-name').value = ch ? (ch.name || '') : '';
+            document.getElementById('edit-chapter-format').value = ch ? (ch.format || 'text') : 'text';
+            document.getElementById('edit-chapter-content').value = ch && ch.format === 'text' ? (ch.content || '') : '';
+            document.getElementById('edit-chapter-images').value = ch && ch.format === 'images' ? (ch.images || []).join('\n') : '';
+            document.getElementById('edit-chapter-pdf').value = ch && ch.format === 'pdf' ? (ch.pdfUrl || '') : '';
+            document.getElementById('chapter-upload-status').classList.add('hidden');
+            toggleChapterFormatUI();
+            openModal('chapter-form-modal');
+        }
+
+        function handleChapterTxtUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('edit-chapter-format').value = 'text';
+                toggleChapterFormatUI();
+                document.getElementById('edit-chapter-content').value = ev.target.result;
+                showToast(`โหลดไฟล์ ${file.name} สำเร็จ`, 'success');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        async function handleChapterImagesUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            document.getElementById('edit-chapter-format').value = 'images';
+            toggleChapterFormatUI();
+            const statusEl = document.getElementById('chapter-upload-status');
+            statusEl.classList.remove('hidden');
+            statusEl.textContent = `กำลังย่อขนาดรูปภาพ ${files.length} ไฟล์...`;
+            const urls = [];
+            for (const f of files) {
+                urls.push(await compressImageToDataUrl(f, 900, 0.78));
+            }
+            document.getElementById('edit-chapter-images').value = urls.join('\n');
+            statusEl.textContent = `พร้อมบันทึกแล้ว (${urls.length} รูป)`;
+            showToast(`อัปโหลดรูปมังงะ ${urls.length} หน้าสำเร็จ`, 'success');
+        }
+
+        function handleChapterPdfUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('edit-chapter-format').value = 'pdf';
+                toggleChapterFormatUI();
+                document.getElementById('edit-chapter-pdf').value = ev.target.result;
+                showToast(`โหลดไฟล์ PDF ${file.name} สำเร็จ`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveChapterForm(e) {
+            e.preventDefault();
+            const seriesId = document.getElementById('admin-chapter-series-select').value;
+            const s = state.series.find(x => x.id === seriesId);
+            if (!s) return;
+
+            const chId = document.getElementById('edit-chapter-id').value || (`${seriesId}_c_${Date.now()}`);
+            const format = document.getElementById('edit-chapter-format').value;
+            const chObj = {
+                id: chId,
+                num: document.getElementById('edit-chapter-num').value.trim(),
+                name: document.getElementById('edit-chapter-name').value.trim(),
+                format,
+                content: format === 'text' ? document.getElementById('edit-chapter-content').value : '',
+                images: format === 'images' ? document.getElementById('edit-chapter-images').value.split('\n').map(x => x.trim()).filter(Boolean) : [],
+                pdfUrl: format === 'pdf' ? document.getElementById('edit-chapter-pdf').value.trim() : '',
+                updatedAt: Date.now()
+            };
+
+            if (!s.chapters) s.chapters = [];
+            const idx = s.chapters.findIndex(c => c.id === chId);
+            if (idx >= 0) {
+                chObj.createdAt = s.chapters[idx].createdAt || Date.now();
+                s.chapters[idx] = chObj;
+            } else {
+                chObj.createdAt = Date.now();
+                s.chapters.push(chObj);
+            }
+            s.updatedAt = Date.now();
+
+            await saveChapterToBackend(seriesId, chObj);
+            closeModal('chapter-form-modal');
+            renderAdminStats();
+            populateAdminSeriesSelect();
+            renderAdminChaptersList();
+            showToast('บันทึกตอนเรียบร้อยแล้ว', 'success');
+        }
+
+        async function deleteChapter(seriesId, chapterId) {
+            if (!confirm('ต้องการลบตอนนี้ใช่หรือไม่?')) return;
+            const s = state.series.find(x => x.id === seriesId);
+            if (!s) return;
+            s.chapters = (s.chapters || []).filter(c => c.id !== chapterId);
+            await deleteChapterFromBackend(chapterId);
+            renderAdminStats();
+            populateAdminSeriesSelect();
+            renderAdminChaptersList();
+            showToast('ลบตอนเรียบร้อยแล้ว');
+        }
+
+        // ==================== SITE SETTINGS & RESET ====================
+        function loadAdminSettingsForm() {
+            document.getElementById('cfg-site-name').value = state.settings.siteName;
+            document.getElementById('cfg-page-name').value = state.settings.pageName;
+            document.getElementById('cfg-fb-url').value = state.settings.fbUrl;
+            document.getElementById('cfg-announcement').value = state.settings.announcement;
+        }
+
+        async function saveSiteSettings(e) {
+            e.preventDefault();
+            state.settings = {
+                siteName: document.getElementById('cfg-site-name').value.trim(),
+                pageName: document.getElementById('cfg-page-name').value.trim(),
+                fbUrl: document.getElementById('cfg-fb-url').value.trim(),
+                announcement: document.getElementById('cfg-announcement').value.trim()
+            };
+            localStorage.setItem(LS_KEYS.SETTINGS, JSON.stringify(state.settings));
+            if (db) {
+                await setDoc(doc(db, 'ebook666_settings', 'main'), state.settings);
+            }
+            applySiteSettings();
+            showToast('บันทึกการตั้งค่าเว็บเรียบร้อย', 'success');
+        }
+
+        async function confirmResetDemoData() {
+            if (!confirm('รีเซ็ตข้อมูลทั้งหมดกลับเป็นค่าตัวอย่างเริ่มต้น?')) return;
+            state.series = structuredClone(DEFAULT_SERIES);
+            state.settings = { ...DEFAULT_SETTINGS };
+            localStorage.setItem(LS_KEYS.SERIES, JSON.stringify(state.series));
+            localStorage.setItem(LS_KEYS.SETTINGS, JSON.stringify(state.settings));
+            if (db) {
+                for (const s of state.series) await saveSeriesToBackend(s);
+                await setDoc(doc(db, 'ebook666_settings', 'main'), state.settings);
+            }
+            applySiteSettings();
+            openAdminDashboard();
+            showToast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อย', 'success');
+        }
+
+        // Expose all handlers for inline HTML attributes
+        Object.assign(window, {
+            goHome, toggleDarkMode, handleSearch, clearSearch, selectGenre, resetAllFilters,
+            prevSlide, nextSlide, goToSlide, loadMoreLatest, switchRankTab,
+            openSeriesDetail, openReader, closeReader, jumpToChapter, navigateChapter,
+            changeReaderFontSize, setReaderTheme, toggleBookmark, openBookmarksModal,
+            openModal, closeModal, handleAdminNavClick, submitAdminLogin, instantAdminLogin,
+            logoutAdmin, switchAdminTab, openSeriesModal, updateCoverPreview, clearUploadedCover,
+            handleCoverFileUpload, saveSeriesForm, deleteSeries, renderAdminChaptersList,
+            toggleChapterFormatUI, openChapterModal, handleChapterTxtUpload,
+            handleChapterImagesUpload, handleChapterPdfUpload, saveChapterForm, deleteChapter,
+            saveSiteSettings, confirmResetDemoData
+        });
+
+        // Boot app
+        loadAllData();
+    </script>
+</body>
+</html>
